@@ -7,6 +7,7 @@ currentTime.formatted(date: .omitted, time: .standart)
 // infinitly update time
 while !Task.isCancelled {
     currentTime = Date()
+    formattedTime = currentTime.formatted(date: .omitted, time: .standard)
 
     try await Task.sleep(for: .seconds(1))
     print("\r\(currentTime)", terminator: "")
