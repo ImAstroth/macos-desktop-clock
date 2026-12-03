@@ -1,4 +1,4 @@
 import Foundation
 
 
-print("Hello, world!")
+let currentTime = Date()
