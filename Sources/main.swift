@@ -2,7 +2,7 @@ import Foundation
 
 let currentTime
 
-currentTime.formatted(date: .ommited, time: .standart)
+currentTime.formatted(date: .omitted, time: .standart)
 
 // infinitly update time
 while !Task.isCancelled {
