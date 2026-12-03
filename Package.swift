@@ -6,5 +6,7 @@ let package = Package(
         .executableTarget(
             name: "DesktopClock",
             path: "Sources"),
-    ]
+    ],
+
+    platforms: [.macOS(.v13)]
 )
