@@ -9,9 +9,11 @@ import SwiftUI
                     .monospacedDigit()
             }
 
-            .windowStyle(.hiddenTitleBar)
             .background(WindowAccessor())
         }
+
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
     }
 }
 
