@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 // infinitly update time
 while !Task.isCancelled {
