@@ -1,7 +1,9 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
+    var body: some Scene = {
 
+    }
 }
 
 // infinitly update time
