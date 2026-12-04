@@ -16,6 +16,6 @@ import SwiftUI
 
 struct WindowAccessor: NSViewRepresentable {
     func makeNSView(context: Context) -> some NSView {
-
+        guard let window = view.window else { return }
     }
 }
