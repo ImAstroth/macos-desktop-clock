@@ -9,6 +9,9 @@ import SwiftUI
                     .monospacedDigit()
             }
 
+            window.standardWindowButton(.closeButton)?.isHidden = true
+            window.standardWindowButton(.miniaturizeButton)?.isHidden = true
+            window.standardWindowButton(.zoomButton)?.isHidden = true
             .background(WindowAccessor())
         }
     }
