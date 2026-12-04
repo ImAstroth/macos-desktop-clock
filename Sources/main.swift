@@ -1,5 +1,9 @@
 import SwiftUI
 
+@main struct DesktopClockApp: App {
+
+}
+
 // infinitly update time
 while !Task.isCancelled {
     let currentTime = Date()
