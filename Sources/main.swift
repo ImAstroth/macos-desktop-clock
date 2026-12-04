@@ -17,7 +17,11 @@ import SwiftUI
 struct WindowAccessor: NSViewRepresentable {
     func makeNSView(context: Context) -> NSView {
         let view = NSView()
-        guard let window = view.window else { return }
 
+        DispatchQueue.main.async {
+            guard let window = view.window else { return }
+        }
+
+        return view
     }
 }
