@@ -20,6 +20,12 @@ struct WindowAccessor: NSViewRepresentable {
 
         DispatchQueue.main.async {
             guard let window = view.window else { return }
+
+            window.center()
+            window.styleMask[.borderless]
+            window.hasShadow = false
+            window.isOpaque = false
+            window.level = .floating
         }
 
         return view
