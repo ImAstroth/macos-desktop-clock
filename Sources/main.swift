@@ -5,6 +5,7 @@ import SwiftUI
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
                 Text(context.date.formatted(date: .omitted, time: .standard))
+                    .font(.system(size: 80, weight: .bold))
             }
         }
     }
