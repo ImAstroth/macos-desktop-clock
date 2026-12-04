@@ -8,6 +8,8 @@ import SwiftUI
                     .font(.system(size: 80, weight: .bold, design: .rounded))
                     .monospacedDigit()
             }
+
+            .background(WindowAccessor)
         }
     }
 }
