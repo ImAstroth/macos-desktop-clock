@@ -9,9 +9,7 @@ import SwiftUI
                     .monospacedDigit()
             }
 
-            window.standardWindowButton(.closeButton)?.isHidden = true
-            window.standardWindowButton(.miniaturizeButton)?.isHidden = true
-            window.standardWindowButton(.zoomButton)?.isHidden = true
+            .windowStyle(.hiddenTitleBar)
             .background(WindowAccessor())
         }
     }
@@ -28,6 +26,9 @@ struct WindowAccessor: NSViewRepresentable {
             window.hasShadow = false
             window.isOpaque = false
             window.level = .floating
+            window.standardWindowButton(.closeButton)?.isHidden = true
+            window.standardWindowButton(.miniaturizeButton)?.isHidden = true
+            window.standardWindowButton(.zoomButton)?.isHidden = true
         }
 
         return view
