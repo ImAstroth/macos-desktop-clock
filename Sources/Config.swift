@@ -17,7 +17,7 @@ extension Config {
             // skip empty lines and comments
             if trimmed.isEmpty || trimmed.hasPrefix("#") { continue }
 
-            // split on the first run of whitespace: "font_size 100"
+            // split on the first run of whitespace "font_size 100"
             let parts = trimmed.split(separator: " ", maxSplits: 1)
             if parts.count == 2 {
                 let key = String(parts[0])
