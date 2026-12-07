@@ -7,7 +7,28 @@ struct Config {
     var showSeconds: Bool = false
 }
 
+extension Config {
+    static func parseLines(_ text: String) -> [String: String] {
+        var result: [String: String] = [:]
 
+        for line in text.split(whereSeparator: \.isNewline) {
+            let trimmed = line.trimmingCharacters(in: .whitespaces)
+
+            // skip empty lines and comments
+            if trimmed.isEmpty || trimmed.hasPrefix("#") { continue }
+
+            // split on the first run of whitespace: "font_size 100"
+            let parts = trimmed.split(separator: " ", maxSplits: 1)
+            if parts.count == 2 {
+                let key = String(parts[0])
+                let value = parts[1].trimmingCharacters(in: .whitespaces)
+                result[key] = value
+            }
+        }
+
+        return result
+    }
+}
 
 extension Config {
     static var fileURL: URL {
