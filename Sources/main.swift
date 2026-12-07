@@ -1,11 +1,16 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
+    let config = Config()
+
     var body: some Scene {
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
                 Text(context.date.formatted(date: .omitted, time: .standard))
-                    .font(.system(size: 80, weight: .bold, design: .rounded))
+                    .font(.system(size: config.fontSize,
+                            weight: config.fontWeight,
+                            design: config.fontDesign))
+
                     .monospacedDigit()
             }
 
