@@ -11,7 +11,9 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
-                Text(context.date.formatted(date: .omitted, time: .standard))
+                Text(context.date.formatted(date: .omitted,
+                    time: config.showSeconds ? .standard : .shortened))
+
                     .font(.system(size: config.fontSize,
                             weight: config.fontWeight,
                             design: config.fontDesign))
