@@ -1,12 +1,11 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
-    let config = Config()
+    let config: Config
 
     init() {
         let text = (try? String(contentsOf: Config.fileURL, encoding: .utf8)) ?? ""
-        let config = Config(text: text)
-        print(config)
+        config = Config(text: text)
     }
 
     var body: some Scene {
