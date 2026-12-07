@@ -3,6 +3,12 @@ import SwiftUI
 @main struct DesktopClockApp: App {
     let config = Config()
 
+    init() {
+        let path = Config.fileURL.path
+        print("Config path:", path)
+        print("Exists:", FileManager.default.fileExists(atPath: path))
+    }
+
     var body: some Scene {
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
