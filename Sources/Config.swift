@@ -31,6 +31,22 @@ extension Config {
 }
 
 extension Config {
+    init(text: String) {
+        self.init() // start with all defaults
+
+        let values = Config.parseLines(text)
+
+        if let raw = values["font_size"], let number = Double(raw) {
+            fontSize = number
+        }
+
+        if let raw = values["show_seconds"] {
+            showSeconds = (raw == "true")
+        }
+    }
+}
+
+extension Config {
     static var fileURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".config/desktopclock/desktopclock.conf")
