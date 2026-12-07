@@ -4,9 +4,8 @@ import SwiftUI
     let config = Config()
 
     init() {
-        let path = Config.fileURL.path
-        print("Config path:", path)
-        print("Exists:", FileManager.default.fileExists(atPath: path))
+        let text = (try? String(contentsOf: Config.fileURL, encoding: .utf8)) ?? ""
+        print(Config.parseLines(text))
     }
 
     var body: some Scene {
