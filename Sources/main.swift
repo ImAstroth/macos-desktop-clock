@@ -5,7 +5,8 @@ import SwiftUI
 
     init() {
         let text = (try? String(contentsOf: Config.fileURL, encoding: .utf8)) ?? ""
-        print(Config.parseLines(text))
+        let config = Config(text: text)
+        print(config)
     }
 
     var body: some Scene {
