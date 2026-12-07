@@ -10,7 +10,7 @@ struct Config {
 
 
 extension Config {
-    static var fileUrl: URL {
+    static var fileURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".config/desktopclock/desktopclock.conf")
     }
