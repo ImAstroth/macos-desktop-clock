@@ -43,6 +43,10 @@ extension Config {
         if let raw = values["show_seconds"] {
             showSeconds = (raw == "true")
         }
+
+        if let raw = values["font_weight"], let weight = Config.weight(from: raw) {
+            fontWeight = weight
+        }
     }
 }
 
