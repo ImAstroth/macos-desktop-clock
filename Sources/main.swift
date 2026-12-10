@@ -6,10 +6,6 @@ import SwiftUI
     init() {
         let text = (try? String(contentsOf: Config.fileURL, encoding: .utf8)) ?? ""
         config = Config(text: text)
-
-        if let raw = values["font_weight"], let weight = Config.weight(from: raw) {
-            fontWeight = weight
-        }
     }
 
     var body: some Scene {
