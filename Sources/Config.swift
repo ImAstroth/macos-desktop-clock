@@ -47,6 +47,23 @@ extension Config {
 }
 
 extension Config {
+    static func weight(from name: String) -> Font.Weight? {
+        switch name.lowercased() {
+        case "ultralight": return .ultraLight
+        case "thin":       return .thin
+        case "light":      return .light
+        case "regular":    return .regular
+        case "medium":     return .medium
+        case "semibold":   return .semibold
+        case "bold":       return .bold
+        case "heavy":      return .heavy
+        case "black":      return .black
+        default:           return nil
+        }
+    }
+}
+
+extension Config {
     static var fileURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".config/desktopclock/desktopclock.conf")
