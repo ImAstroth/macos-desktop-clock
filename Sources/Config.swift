@@ -8,6 +8,13 @@ struct Config {
 }
 
 extension Config {
+    static func load() -> Config {
+        let text = (try? String(contentsOf: fileURL, encoding: .utf8)) ?? ""
+        return Config(text: text)
+    }
+}
+
+extension Config {
     static func parseLines(_ text: String) -> [String: String] {
         var result: [String: String] = [:]
 
