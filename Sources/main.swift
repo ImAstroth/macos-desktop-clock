@@ -25,7 +25,6 @@ import SwiftUI
         }
 
         .windowStyle(.hiddenTitleBar)
-        .windowResizability(.contentSize)
 
         MenuBarExtra ("Desktop Clock Controls", systemImage: "clock", isInserted: $showMenuBarExtra) {
             Button("Quit") {
@@ -44,13 +43,18 @@ struct WindowAccessor: NSViewRepresentable {
     let config: Config
 
     func fit(_ window: NSWindow) {
+         print("fit called")
         guard let screen = window.screen ?? NSScreen.main,
               let size = window.contentView?.fittingSize else { return }
 
-        window.setContentSize(size)
+        guard size.width > 0, size.height > 0 else { return }
+
+        if window.contentView?.frame.size != size {
+            window.setContentSize(size)
+        }
 
         let windowX = screen.frame.midX - size.width / 2
-        let windowY = screen.frame.midY - size.width / 2
+        let windowY = screen.frame.midY - size.height / 2
         window.setFrameOrigin(NSPoint(x: windowX, y: windowY))
     }
 
@@ -60,7 +64,8 @@ struct WindowAccessor: NSViewRepresentable {
         DispatchQueue.main.async {
             guard let window = view.window else { return }
 
-            window.styleMask = [.borderless]
+            // window.styleMask = [.borderless]
+
 
             fit(window)
 
