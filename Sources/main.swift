@@ -43,6 +43,8 @@ struct WindowAccessor: NSViewRepresentable {
             window.isMovableByWindowBackground = false;
             window.collectionBehavior = [.stationary, .canJoinAllSpaces]
 
+            window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)));
+
             window.hasShadow = false
             window.isOpaque = false
             window.backgroundColor = .clear
