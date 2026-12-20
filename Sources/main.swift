@@ -1,6 +1,7 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
+    @AppStorage("showMenuBarExtra") var showMenuBarExtra = true;
     let config: Config
 
     init() {
@@ -9,7 +10,6 @@ import SwiftUI
     }
 
     var body: some Scene {
-        @AppStorage("showMenuBarExtra") var showMenuBarExtra = true;
 
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
