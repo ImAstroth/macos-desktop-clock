@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
-    @AppStorage("showMenuBarExtra") private var showMenBarExtra = true
+    @AppStorage("showMenuBarExtra") private var showMenuBarExtra = true
     @StateObject private var store = ConfigStore()
 
     init() {
