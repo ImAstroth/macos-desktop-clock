@@ -27,14 +27,14 @@ import SwiftUI
             .background(WindowAccessor())
         }
 
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+
         MenuBarExtra ("Desktop Clock Controls", systemImage: "clock", isInserted: $showMenuBarExtra) {
             Button("Quit") {
                 NSApplication.shared.terminate(nil);
             }
         }
-
-        .windowStyle(.hiddenTitleBar)
-        .windowResizability(.contentSize)
     }
 }
 
