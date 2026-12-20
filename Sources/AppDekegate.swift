@@ -3,6 +3,16 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     var window: NSWindow!
 
+    func centerWindow() {
+        guard let screen = window.screen ?? NSScreen.main else { return }
+        let size = window.frame.size
+
+        let windowX = screen.frame.midX - size.width / 2
+        let windowY = screen.frame.midY - size.height / 2
+
+        window.setFrameOrigin(windowX, windowY)
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         let hosting = NSHostingView(rootView: ClockView(store: .shared))
 
