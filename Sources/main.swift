@@ -56,7 +56,6 @@ struct WindowAccessor: NSViewRepresentable {
             window.hasShadow = false
             window.isOpaque = false
             window.backgroundColor = .clear
-            window.level = .floating
             window.standardWindowButton(.closeButton)?.isHidden = true
             window.standardWindowButton(.miniaturizeButton)?.isHidden = true
             window.standardWindowButton(.zoomButton)?.isHidden = true
