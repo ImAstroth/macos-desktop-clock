@@ -43,6 +43,17 @@ import SwiftUI
 }
 
 struct WindowAccessor: NSViewRepresentable {
+    func fit(_ window: NSWindow) {
+        guard let screen = window.screen ?? NSScreen.main,
+              let size = window.contentView?.fittingSize else { return }
+
+        window.setContentSize(size)
+
+        let windowX = screen.frame.midX - size.width / 2
+        let windowY = screen.frame.midY - size.width / 2
+        window.setFrameOrigin(NSPoint(x: windowX, y: windowY))
+    }
+
     func makeNSView(context: Context) -> NSView {
         let view = NSView()
 
