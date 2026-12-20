@@ -9,6 +9,8 @@ import SwiftUI
     }
 
     var body: some Scene {
+        @AppStorage("showMenuBarExtra") private var showMenuBarExtra = true;
+
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
                 Text(context.date.formatted(
@@ -25,7 +27,7 @@ import SwiftUI
             .background(WindowAccessor())
         }
 
-        MenuBarExtra ("Desktop Clock Controls", systemImage: "star") {
+        MenuBarExtra ("Desktop Clock Controls", systemImage: "clock", isInserted: $showMenuBarExtra) {
 
         }
 
