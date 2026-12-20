@@ -62,7 +62,8 @@ struct WindowAccessor: NSViewRepresentable {
 
             window.styleMask = [.borderless]
 
-            window.center()
+            fit(window)
+
             window.ignoresMouseEvents = true
             window.isMovable = false
             window.isMovableByWindowBackground = false
