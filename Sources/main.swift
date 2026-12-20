@@ -4,7 +4,7 @@ import SwiftUI
     @AppStorage("showMenuBarExtra") var showMenuBarExtra = true;
 
     init() {
-        let text = (try? String(contentsOf: Config.fileURL, encoding: .utf8)) ?? ""
+
     }
 
     var body: some Scene {
