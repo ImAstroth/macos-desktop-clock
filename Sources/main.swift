@@ -51,9 +51,8 @@ struct WindowAccessor: NSViewRepresentable {
             window.isMovableByWindowBackground = false;
             window.collectionBehavior = [.stationary, .canJoinAllSpaces]
 
-            window.titlebarAppearsTransparent = true;
-            window.titleVisibility = .hidden;
             window.titlebarSeparatorStyle = .none;
+            window.styleMask = [.borderless];
 
             window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)));
 
