@@ -41,6 +41,7 @@ struct WindowAccessor: NSViewRepresentable {
             window.isMovable = false;
             window.isMovableByWindowBackground = false;
             window.collectionBehavior = .stationary;
+            window.collectionBehavior = .canJoinAllSpaces;
 
             window.hasShadow = false
             window.isOpaque = false
