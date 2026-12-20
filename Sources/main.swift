@@ -2,11 +2,9 @@ import SwiftUI
 
 @main struct DesktopClockApp: App {
     @AppStorage("showMenuBarExtra") var showMenuBarExtra = true;
-    let config: Config
 
     init() {
         let text = (try? String(contentsOf: Config.fileURL, encoding: .utf8)) ?? ""
-        config = Config(text: text)
     }
 
     var body: some Scene {
