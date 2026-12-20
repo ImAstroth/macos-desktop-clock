@@ -9,7 +9,7 @@ import SwiftUI
     }
 
     var body: some Scene {
-        @AppStorage("showMenuBarExtra") private var showMenuBarExtra = true;
+        @AppStorage("showMenuBarExtra") var showMenuBarExtra = true;
 
         WindowGroup {
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
