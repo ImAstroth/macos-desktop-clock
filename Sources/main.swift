@@ -38,6 +38,7 @@ struct WindowAccessor: NSViewRepresentable {
             guard let window = view.window else { return }
 
             window.center()
+            window.ignoresMouseEvents = true;
             window.isMovable = false;
             window.isMovableByWindowBackground = false;
             window.collectionBehavior = [.stationary, .canJoinAllSpaces]
