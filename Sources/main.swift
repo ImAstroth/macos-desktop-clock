@@ -1,7 +1,8 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
-    @AppStorage("showMenuBarExtra") var showMenuBarExtra = true;
+    @AppStorage("showMenuBarExtra") private var showMenBarExtra = true
+    @StateObject private var store = ConfigStore()
 
     init() {
 
@@ -30,7 +31,7 @@ import SwiftUI
 
         MenuBarExtra ("Desktop Clock Controls", systemImage: "clock", isInserted: $showMenuBarExtra) {
             Button("Quit") {
-                NSApplication.shared.terminate(nil);
+                NSApplication.shared.terminate(nil)
             }
         }
     }
@@ -43,16 +44,16 @@ struct WindowAccessor: NSViewRepresentable {
         DispatchQueue.main.async {
             guard let window = view.window else { return }
 
-            window.styleMask = [.borderless];
+            window.styleMask = [.borderless]
 
             window.center()
-            window.ignoresMouseEvents = true;
-            window.isMovable = false;
-            window.isMovableByWindowBackground = false;
+            window.ignoresMouseEvents = true
+            window.isMovable = false
+            window.isMovableByWindowBackground = false
             window.collectionBehavior = [.stationary, .canJoinAllSpaces]
 
-            window.titlebarSeparatorStyle = .none;
-            window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)));
+            window.titlebarSeparatorStyle = .none
+            window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)))
 
             window.hasShadow = false
             window.isOpaque = false
