@@ -33,6 +33,7 @@ import SwiftUI
             Button("Quit") {
                 NSApplication.shared.terminate(nil)
             }
+            Divider()
         }
     }
 }
