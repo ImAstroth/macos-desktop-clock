@@ -25,6 +25,10 @@ import SwiftUI
             .background(WindowAccessor())
         }
 
+        MenuBarExtra ("Desktop Clock Controls", systemImage: "star") {
+
+        }
+
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
     }
