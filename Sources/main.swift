@@ -4,9 +4,7 @@ import SwiftUI
     @AppStorage("showMenuBarExtra") private var showMenuBarExtra = true
     @StateObject private var store = ConfigStore()
 
-    init() {
-
-    }
+    init() { }
 
     var body: some Scene {
 
@@ -23,7 +21,7 @@ import SwiftUI
                     .monospacedDigit()
             }
 
-            .background(WindowAccessor())
+            .background(WindowAccessor(config: store.config))
         }
 
         .windowStyle(.hiddenTitleBar)
@@ -43,6 +41,8 @@ import SwiftUI
 }
 
 struct WindowAccessor: NSViewRepresentable {
+    let config: Config
+
     func fit(_ window: NSWindow) {
         guard let screen = window.screen ?? NSScreen.main,
               let size = window.contentView?.fittingSize else { return }
@@ -75,6 +75,7 @@ struct WindowAccessor: NSViewRepresentable {
             window.hasShadow = false
             window.isOpaque = false
             window.backgroundColor = .clear
+
             window.standardWindowButton(.closeButton)?.isHidden = true
             window.standardWindowButton(.miniaturizeButton)?.isHidden = true
             window.standardWindowButton(.zoomButton)?.isHidden = true
@@ -83,5 +84,10 @@ struct WindowAccessor: NSViewRepresentable {
         return view
     }
 
-    func updateNSView(_ nsView: NSView, context: Context) { }
+    func updateNSView(_ nsView: NSView, context: Context) {
+        DispatchQueue.main.async {
+                guard let window = nsView.window else { return }
+                fit(window)
+        }
+    }
 }
