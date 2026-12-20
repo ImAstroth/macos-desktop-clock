@@ -34,6 +34,10 @@ import SwiftUI
                 NSApplication.shared.terminate(nil)
             }
             Divider()
+
+            Button("Reload Config") {
+                store.reload()
+            }
         }
     }
 }
