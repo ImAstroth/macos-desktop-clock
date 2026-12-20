@@ -14,11 +14,11 @@ import SwiftUI
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
                 Text(context.date.formatted(
                     date: .omitted,
-                    time: config.showSeconds ? .standard : .shortened))
+                    time: config.store.showSeconds ? .standard : .shortened))
 
-                    .font(.system(size: config.fontSize,
-                            weight: config.fontWeight,
-                            design: config.fontDesign))
+                    .font(.system(size: config.store.fontSize,
+                            weight: config.store.fontWeight,
+                            design: config.store.fontDesign))
 
                     .monospacedDigit()
             }
