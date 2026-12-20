@@ -39,6 +39,7 @@ struct WindowAccessor: NSViewRepresentable {
 
             window.center()
             window.isMovable = false;
+            window.isMovableByWindowBackground = false;
 
             window.hasShadow = false
             window.isOpaque = false
