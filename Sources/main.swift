@@ -45,6 +45,8 @@ struct WindowAccessor: NSViewRepresentable {
         DispatchQueue.main.async {
             guard let window = view.window else { return }
 
+            window.styleMask = [.borderless];
+
             window.center()
             window.ignoresMouseEvents = true;
             window.isMovable = false;
@@ -52,8 +54,6 @@ struct WindowAccessor: NSViewRepresentable {
             window.collectionBehavior = [.stationary, .canJoinAllSpaces]
 
             window.titlebarSeparatorStyle = .none;
-            window.styleMask = [.borderless];
-
             window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)));
 
             window.hasShadow = false
