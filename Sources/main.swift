@@ -1,40 +1,13 @@
 import SwiftUI
 
 @main struct DesktopClockApp: App {
-    @AppStorage("showMenuBarExtra") private var showMenuBarExtra = true
-    @StateObject private var store = ConfigStore()
-
-    init() { }
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-
-        WindowGroup {
-            TimelineView(.periodic(from: .now, by: 1.0)) { context in
-                Text(context.date.formatted(
-                    date: .omitted,
-                    time: store.config.showSeconds ? .standard : .shortened))
-
-                    .font(.system(size: store.config.fontSize,
-                            weight: store.config.fontWeight,
-                            design: store.config.fontDesign))
-
-                    .monospacedDigit()
-            }
-
-            .background(WindowAccessor(config: store.config))
-        }
-
-        .windowStyle(.hiddenTitleBar)
-
-        MenuBarExtra ("Desktop Clock Controls", systemImage: "clock", isInserted: $showMenuBarExtra) {
-            Button("Quit") {
-                NSApplication.shared.terminate(nil)
-            }
+        MenuBarExtra("Desktop Clock Controls", systemImage: "clock") {
+            Button("Reload Config") { ConfigStore.shared.reload() }
             Divider()
-
-            Button("Reload Config") {
-                store.reload()
-            }
+            Button("Quit") { NSApplication.shared.terminate(nil) }
         }
     }
 }
@@ -65,7 +38,7 @@ struct WindowAccessor: NSViewRepresentable {
             guard let window = view.window else { return }
 
             // window.styleMask = [.borderless]
-
+            window.styleMask.remove(.borderless)
 
             fit(window)
 
