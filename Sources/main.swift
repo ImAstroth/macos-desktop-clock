@@ -7,14 +7,52 @@ import SwiftUI
         MenuBarExtra("Desktop Clock Controls", systemImage: "clock") {
             Button("Reload Config") { ConfigStore.shared.reload() }
             Divider()
-            Button("Quit") { NSApplication.shared.terminate(nil) }
+            Button("Open Config") {
+                openConfig()
+            }
             Divider()
-            Button("Open Config") { openConfig() }
+            Button("Quit") { NSApplication.shared.terminate(nil) }
         }
     }
 
     private func openConfig() {
-        NSWorkspace.shared.open(Config.fileURL)
+        let url = Config.fileURL
+
+        if FileManager.default.fileExists(atPath: url.path) {
+            NSWorkspace.shared.open(url)
+            return
+        }
+
+        NSApp.activate(ignoringOtherApps: true)
+
+        let alert = NSAlert()
+        alert.messageText = "Config File Missing"
+        alert.informativeText = "No config file was found at:\n\(url.path)\n\nWould you like to create a default one?"
+        alert.alertStyle = .informational
+        alert.addButton(withTitle: "Create")
+        alert.addButton(withTitle: "Cancel")
+
+        if alert.runModal() == .alertFirstButtonReturn {
+            createAndOpenConfig(at: url)
+        }
+    }
+
+    private func createAndOpenConfig(at url: URL) {
+        do {
+            try FileManager.default.createDirectory(
+                at: url.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+
+            let defaultConfig = "{\n}\n"
+            try defaultConfig.write(to: url, atomically: true, encoding: .utf8)
+
+            ConfigStore.shared.reload()
+            NSWorkspace.shared.open(url)
+        } catch {
+            let errorAlert = NSAlert(error: error)
+            errorAlert.runModal()
+        }
     }
 }
 
