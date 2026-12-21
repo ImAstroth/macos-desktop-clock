@@ -8,7 +8,13 @@ import SwiftUI
             Button("Reload Config") { ConfigStore.shared.reload() }
             Divider()
             Button("Quit") { NSApplication.shared.terminate(nil) }
+            Divider()
+            Button("Open Config") { openConfig() }
         }
+    }
+
+    private func openConfig() {
+        NSWorkspace.shared.open(Config.fileURL)
     }
 }
 
