@@ -16,7 +16,6 @@ struct WindowAccessor: NSViewRepresentable {
     let config: Config
 
     func fit(_ window: NSWindow) {
-         print("fit called")
         guard let screen = window.screen ?? NSScreen.main,
               let size = window.contentView?.fittingSize else { return }
 
