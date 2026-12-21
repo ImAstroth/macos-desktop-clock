@@ -44,7 +44,7 @@ import SwiftUI
                 withIntermediateDirectories: true
             )
 
-            let defaultConfig = "{\n}\n"
+            let defaultConfig = "font_size 175\n"
             try defaultConfig.write(to: url, atomically: true, encoding: .utf8)
 
             ConfigStore.shared.reload()
