@@ -45,7 +45,7 @@ import SwiftUI
             )
 
             let defaultConfig = "font_size 175\n"
-            try defaultConfig.write(to: url, atomically: true, encoding: .utf8)
+            try defaultConfig.write(to: url, encoding: .utf8)
 
             ConfigStore.shared.reload()
             NSWorkspace.shared.open(url)
