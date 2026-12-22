@@ -1,5 +1,6 @@
 import SwiftUI
 
+// main config settings
 struct Config {
     var fontSize: Double = 80
     var fontWeight: Font.Weight = .bold
@@ -7,6 +8,7 @@ struct Config {
     var showSeconds: Bool = false
 }
 
+// config loader
 extension Config {
     static func load() -> Config {
         let text = (try? String(contentsOf: fileURL, encoding: .utf8)) ?? ""
@@ -14,6 +16,7 @@ extension Config {
     }
 }
 
+// default config
 extension Config {
     static let defaultConfig =
     """
@@ -31,6 +34,7 @@ extension Config {
     """
 }
 
+// config file managment
 extension Config {
     static func openConfig() {
         let url = Config.fileURL
@@ -72,6 +76,7 @@ extension Config {
     }
 }
 
+// parser
 extension Config {
     static func parseLines(_ text: String) -> [String: String] {
         var result: [String: String] = [:]
@@ -95,6 +100,7 @@ extension Config {
     }
 }
 
+// set values
 extension Config {
     init(text: String) {
         self.init() // start with all defaults
@@ -115,6 +121,7 @@ extension Config {
     }
 }
 
+// font weight extension
 extension Config {
     static func weight(from name: String) -> Font.Weight? {
         switch name.lowercased() {
@@ -132,6 +139,7 @@ extension Config {
     }
 }
 
+// config path URL
 extension Config {
     static var fileURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
