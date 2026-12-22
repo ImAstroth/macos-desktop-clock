@@ -3,6 +3,7 @@ import SwiftUI
 // main config settings
 struct Config {
     var fontSize: Double = 80
+    var fontFamily: String = nil
     var fontWeight: Font.Weight = .bold
     var fontDesign: Font.Design = .rounded
     var showSeconds: Bool = false
@@ -117,6 +118,10 @@ extension Config {
 
         if let raw = values["font_weight"], let weight = Config.weight(from: raw) {
             fontWeight = weight
+        }
+
+        if let raw = values["font_family"], let family: String {
+            fontFamily = family
         }
     }
 }
