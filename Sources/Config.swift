@@ -100,7 +100,7 @@ extension Config {
     }
 }
 
-// set values
+// values setter
 extension Config {
     init(text: String) {
         self.init() // start with all defaults
