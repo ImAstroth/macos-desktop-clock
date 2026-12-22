@@ -148,7 +148,7 @@ extension Config {
 extension Config {
     var font: Font {
         if let family = fontFamily {
-            return .custom(fontFamily, fontSize).weight(fontWeight)
+            return .custom(fontFamily, size: fontSize).weight(fontWeight)
         }
         else {
             return .system(size: fontSize, weight: fontWeight, design: fontDesign)
