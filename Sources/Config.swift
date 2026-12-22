@@ -15,6 +15,23 @@ extension Config {
 }
 
 extension Config {
+    static let defaultConfig =
+    """
+        # Desktop Clock config
+        # Lines are "key value". Lines starting with # are ignored.
+
+        # Size of the clock text
+        font_size 175
+
+        # thin, light, regular, medium, semibold, bold, heavy, black
+        font_weight bold
+
+        # true or false
+        show_seconds true
+    """
+}
+
+extension Config {
     static func parseLines(_ text: String) -> [String: String] {
         var result: [String: String] = [:]
 
