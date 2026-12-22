@@ -3,7 +3,7 @@ import SwiftUI
 // main config settings
 struct Config {
     var fontSize: Double = 80
-    var fontFamily: String = nil
+    var fontFamily: String? = nil
     var fontWeight: Font.Weight = .bold
     var fontDesign: Font.Design = .rounded
     var showSeconds: Bool = false
@@ -120,7 +120,7 @@ extension Config {
             fontWeight = weight
         }
 
-        if let raw = values["font_family"], let family {
+        if let raw = values["font_family"] {
             fontFamily = family
         }
     }
@@ -140,6 +140,18 @@ extension Config {
         case "heavy":      return .heavy
         case "black":      return .black
         default:           return nil
+        }
+    }
+}
+
+// font family builder
+extension Config {
+    var font: Font {
+        if let family = fontFamily {
+            return .custom(fontFamily, fontSize).weight(fontWeight)
+        }
+        else {
+            return .system(size: fontSize, weight: fontWeight, design: fontDesign)
         }
     }
 }
