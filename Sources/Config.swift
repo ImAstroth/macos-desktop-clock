@@ -17,18 +17,59 @@ extension Config {
 extension Config {
     static let defaultConfig =
     """
-        # Desktop Clock config
-        # Lines are "key value". Lines starting with # are ignored.
+    # Desktop Clock config
+    # Lines are "key value". Lines starting with # are ignored.
 
-        # Size of the clock text
-        font_size 175
+    # Size of the clock text
+    font_size 175
 
-        # thin, light, regular, medium, semibold, bold, heavy, black
-        font_weight bold
+    # thin, light, regular, medium, semibold, bold, heavy, black
+    font_weight bold
 
-        # true or false
-        show_seconds true
+    # true or false
+    show_seconds true
     """
+}
+
+extension Config {
+    static func openConfig() {
+        let url = Config.fileURL
+
+        if FileManager.default.fileExists(atPath: url.path) {
+            NSWorkspace.shared.open(url)
+            return
+        }
+
+        NSApp.activate(ignoringOtherApps: true)
+
+        let alert = NSAlert()
+        alert.messageText = "Config File Missing"
+        alert.informativeText = "No config file was found at:\n\(url.path)\n\nWould you like to create a default one?"
+        alert.alertStyle = .informational
+        alert.addButton(withTitle: "Create")
+        alert.addButton(withTitle: "Cancel")
+
+        if alert.runModal() == .alertFirstButtonReturn {
+            Config.createAndOpenConfig(at: url)
+        }
+    }
+
+    static func createAndOpenConfig(at url: URL) {
+        do {
+            try FileManager.default.createDirectory(
+                at: url.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+
+            try Config.defaultConfig.write(to: url, atomically: false, encoding: .utf8)
+
+            ConfigStore.shared.reload()
+            NSWorkspace.shared.open(url)
+        } catch {
+            let errorAlert = NSAlert(error: error)
+            errorAlert.runModal()
+        }
+    }
 }
 
 extension Config {
