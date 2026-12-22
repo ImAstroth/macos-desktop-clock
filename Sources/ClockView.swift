@@ -8,9 +8,7 @@ struct ClockView: View {
             Text(context.date.formatted(
                 date: .omitted,
                 time: store.config.showSeconds ? .standard : .shortened))
-                .font(.system(size: store.config.fontSize,
-                              weight: store.config.fontWeight,
-                              design: store.config.fontDesign))
+                .font(store.config.font)
                 .monospacedDigit()
                 .fixedSize()
         }
