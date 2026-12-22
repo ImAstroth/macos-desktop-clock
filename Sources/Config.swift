@@ -120,7 +120,7 @@ extension Config {
             fontWeight = weight
         }
 
-        if let raw = values["font_family"], let family: String {
+        if let raw = values["font_family"], let family {
             fontFamily = family
         }
     }
