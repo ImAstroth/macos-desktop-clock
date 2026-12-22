@@ -9,3 +9,5 @@ DerivedData/
 .netrc
 run.sh
 DesktopClock
+build.sh
+DesktopClock.dSYM
