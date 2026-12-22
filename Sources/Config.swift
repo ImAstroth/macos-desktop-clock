@@ -120,7 +120,7 @@ extension Config {
             fontWeight = weight
         }
 
-        if let raw = values["font_family"] {
+        if let family = values["font_family"] {
             fontFamily = family
         }
     }
@@ -148,7 +148,7 @@ extension Config {
 extension Config {
     var font: Font {
         if let family = fontFamily {
-            return .custom(fontFamily, size: fontSize).weight(fontWeight)
+            return .custom(family, size: fontSize).weight(fontWeight)
         }
         else {
             return .system(size: fontSize, weight: fontWeight, design: fontDesign)
