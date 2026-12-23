@@ -1,3 +1,4 @@
+import SwiftUI
 import ServiceManagement
 
 enum LaunchAtLogin {
@@ -15,7 +16,7 @@ enum LaunchAtLogin {
             }
         }
         catch {
-            print(error)
+            NSAlert(error: Error).runModal()
         }
     }
 }
