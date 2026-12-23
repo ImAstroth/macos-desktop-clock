@@ -6,7 +6,6 @@ import SwiftUI
     var body: some Scene {
         MenuBarExtra("Desktop Clock Controls", systemImage: "clock") {
             Button("Reload Config") { ConfigStore.shared.reload() }
-            Divider()
             Button("Open Config") {
                 Config.openConfig()
             }
